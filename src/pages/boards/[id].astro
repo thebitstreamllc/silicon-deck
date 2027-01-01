@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import StatBars from "../../components/StatBars.astro";
-import { boards, linkTerms, statusKind, statusLabel, vendors } from "../../lib/catalog";
+import { boards, linkTerms, statusLabel, vendors } from "../../lib/catalog";
 import { loadYaml } from "../../lib/load";
 
 export function getStaticPaths() {
@@ -17,71 +17,67 @@ const price = board.price;
 <Base title={`${board.name} · Silicon Deck`} description={board.blurb} current="/deck">
   <article class="board-page">
     <p><a href="/deck">Back to the Deck</a></p>
-    <div class="namebar" style={`background:${vendor.dark}; max-width: 420px`}>
-      <h1>{board.name}</h1>
-      <span class="vendor-badge" style={`background:${vendor.main}`}>{vendor.label}</span>
-    </div>
-    <p>
-      <span class="type-badge" style={`background:${vendor.main}`}>{board.type}</span>
-      <span class={`status-tag ${statusKind(board.status)}`}>{statusLabel(board.status)}</span>
-      <span class="skill-badge">{board.skill_level}</span>
+    <h1>{board.name}</h1>
+    <p class="board-meta">
+      <span>{vendor.label}</span>
+      <span>{statusLabel(board.status)}</span>
+      <span>{board.skill_level}</span>
     </p>
-    {board.status_note && <p class="note">{board.status_note}</p>}
-    <div class="art" style="max-width: 420px">
-      <img src={`/art/${board.id}.svg`} width="288" height="192" alt={`Original pixel illustration of the ${board.name} board`} />
+    <div class="board-head">
+      <div class="art">
+        <img src={`/art/${board.id}.svg`} width="192" height="128" alt={`Original pixel illustration of the ${board.name} board`} />
+      </div>
+      <div>
+        <p set:html={linkTerms(board.blurb)} />
+        <StatBars stats={board.stats} />
+        <p class="note">A higher Value means a lower price. Value shows n/a when no usable price was recorded.</p>
+      </div>
     </div>
-    <p class="part">{board.fpga_part} · {board.family}</p>
-    <p set:html={linkTerms(board.blurb)} />
-    <StatBars stats={board.stats} />
-    {board.stat_notes && board.stat_notes.map((note) => <p class="note">{note}</p>)}
 
     <h2>Specs</h2>
     <table class="spec-table">
       <tbody>
         <tr><th>Maker</th><td>{board.maker}</td></tr>
         <tr><th>FPGA part</th><td>{board.fpga_part}</td></tr>
+        <tr><th>Family</th><td>{board.family}</td></tr>
         <tr><th>Logic</th><td set:html={linkTerms(board.logic.description)} /></tr>
         <tr><th>Memory</th><td set:html={linkTerms(board.memory.description)} /></tr>
         <tr><th>I/O</th><td set:html={linkTerms(board.io_description)} /></tr>
-        <tr><th>Free tools</th><td>{board.free_tools_note}</td></tr>
-        <tr><th>Open-source flow</th><td set:html={linkTerms(board.open_source_flow)} /></tr>
+        <tr><th>Price</th><td>{price.display}</td></tr>
+        <tr><th>Tools</th><td>{board.toolchain.join(", ")}</td></tr>
       </tbody>
     </table>
-
-    <h2>Toolchain</h2>
-    <ul>
-      {board.toolchain.map((tool) => <li set:html={linkTerms(tool)} />)}
-    </ul>
-
-    <h2>Price</h2>
-    <p><strong>{price.display}</strong></p>
-    {price.verified && price.source && (
-      <p class="note">Source: <a href={price.source} rel="noopener noreferrer">{price.source}</a>. Checked {price.date}.</p>
-    )}
-    {price.note && <p class="note">{price.note}</p>}
-    {price.academic && (
-      <p class="note">Academic price recorded separately: {price.academic.amount} {price.academic.currency}. Source: <a href={price.academic.source} rel="noopener noreferrer">{price.academic.source}</a>. Checked {price.academic.date}.</p>
-    )}
-    {price.display === "check seller" && (
-      <p class="note">Current price is unverified. Check the seller. Older reference amounts in the data file are not shown as a current price.</p>
-    )}
-    {price.usd_conversion && (
-      <p class="note">A USD conversion is marked {price.usd_conversion.status} and is not used as the displayed price.</p>
-    )}
 
     <h2>Getting started</h2>
     <ol>
       {steps.map((step) => <li set:html={linkTerms(step)} />)}
     </ol>
+    <p><a class="btn" href={board.official_url} rel="noopener noreferrer">Official product page</a></p>
 
-    <p>
-      <a class="btn" href={board.official_url} rel="noopener noreferrer">Official product page</a>
-    </p>
-    <h2>Sources</h2>
-    <ul>
-      {board.sources.map((source) => (
-        <li><a href={source} rel="noopener noreferrer">{source}</a></li>
-      ))}
-    </ul>
+    <details class="more">
+      <summary>Price notes, status, and sources</summary>
+      {board.status_note && <p class="note">{board.status_note}</p>}
+      {price.verified && price.source && (
+        <p class="note">Source: <a href={price.source} rel="noopener noreferrer">{price.source}</a>. Checked {price.date}.</p>
+      )}
+      {price.note && <p class="note">{price.note}</p>}
+      {price.academic && (
+        <p class="note">Academic price recorded separately: {price.academic.amount} {price.academic.currency}. Source: <a href={price.academic.source} rel="noopener noreferrer">{price.academic.source}</a>. Checked {price.academic.date}.</p>
+      )}
+      {price.display === "check seller" && (
+        <p class="note">Current price is unverified. Check the seller. Older reference amounts in the data file are not shown as a current price.</p>
+      )}
+      {price.usd_conversion && (
+        <p class="note">A USD conversion is marked {price.usd_conversion.status} and is not used as the displayed price.</p>
+      )}
+      {board.stat_notes && board.stat_notes.map((note) => <p class="note">{note}</p>)}
+      <p class="note">{board.free_tools_note}</p>
+      <p class="note" set:html={linkTerms(board.open_source_flow)} />
+      <ul>
+        {board.sources.map((source) => (
+          <li><a href={source} rel="noopener noreferrer">{source}</a></li>
+        ))}
+      </ul>
+    </details>
   </article>
 </Base>

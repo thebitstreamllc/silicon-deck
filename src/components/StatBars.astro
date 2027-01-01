@@ -7,21 +7,22 @@ interface Props {
     ease: number;
     value: number | null;
   };
+  compact?: boolean;
 }
-const { stats } = Astro.props;
-const rows = [
-  ["Logic", stats.logic],
-  ["Memory", stats.memory],
-  ["I/O", stats.io],
-  ["Ease", stats.ease],
-  ["Value", stats.value],
-] as const;
-
-function band(index: number) {
-  if (index < 3) return "low";
-  if (index < 7) return "mid";
-  return "high";
-}
+const { stats, compact = false } = Astro.props;
+const rows = compact
+  ? ([
+      ["Logic", stats.logic],
+      ["Ease", stats.ease],
+      ["Value", stats.value],
+    ] as const)
+  : ([
+      ["Logic", stats.logic],
+      ["Memory", stats.memory],
+      ["I/O", stats.io],
+      ["Ease", stats.ease],
+      ["Value", stats.value],
+    ] as const);
 ---
 <div class="stats">
   {rows.map(([label, value]) => (
@@ -29,7 +30,7 @@ function band(index: number) {
       <span>{label}</span>
       <span class="blocks" aria-hidden="true">
         {Array.from({ length: 10 }, (_, index) => (
-          <i class={value !== null && index < value ? `on ${band(index)}` : undefined}></i>
+          <i class={value !== null && index < value ? "on" : undefined}></i>
         ))}
       </span>
       <b>{value === null ? "n/a" : `${value}/10`}</b>

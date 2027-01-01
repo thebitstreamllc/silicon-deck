@@ -9,8 +9,7 @@ interface Props {
 
 const { title, description, current = "" } = Astro.props;
 const links = [
-  ["/", "Home"],
-  ["/deck", "The Deck"],
+  ["/deck", "Deck"],
   ["/find", "Find My Kit"],
   ["/build", "Build"],
   ["/toolbox", "Toolbox"],
@@ -30,15 +29,20 @@ const links = [
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/">
-          <img src="/art/mark.svg" width="32" height="32" alt="" />
-          Silicon Deck
-        </a>
-        <nav aria-label="Primary">
+        <a class="brand" href="/">Silicon Deck</a>
+        <nav class="desktop" aria-label="Primary">
           {links.map(([href, label]) => (
             <a href={href} aria-current={current === href ? "page" : undefined}>{label}</a>
           ))}
         </nav>
+        <details class="menu">
+          <summary>Menu</summary>
+          <nav aria-label="Primary">
+            {links.map(([href, label]) => (
+              <a href={href} aria-current={current === href ? "page" : undefined}>{label}</a>
+            ))}
+          </nav>
+        </details>
       </div>
     </header>
     <main id="main" class="wrap">
@@ -46,8 +50,8 @@ const links = [
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <p>Silicon Deck is a prototype from Joey Reed of The Bitstream LLC. Board names are trademarks of their owners. This site is not affiliated with AMD, Xilinx, Lattice, Gowin, Efinix, Digilent, Sipeed, or the other board makers named here.</p>
-        <p>Specs and price notes are hand-curated. There are no live prices, affiliate links, accounts, or analytics. Fonts are self-hosted under the SIL Open Font License. <a href="/licenses">Font licenses</a>.</p>
+        <p>Silicon Deck is a prototype from Joey Reed of The Bitstream LLC. Board names are trademarks of their owners. This site is not affiliated with the board makers named here.</p>
+        <p>Hand-curated specs. No live prices, accounts, or analytics. <a href="/licenses">Font licenses</a>.</p>
       </div>
     </footer>
     <div id="term-popover" class="popover" hidden role="dialog" aria-modal="false" aria-labelledby="term-title">

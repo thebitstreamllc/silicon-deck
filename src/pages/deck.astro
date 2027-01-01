@@ -3,10 +3,10 @@ import Base from "../layouts/Base.astro";
 import BoardCard from "../components/BoardCard.astro";
 import { boards } from "../lib/catalog";
 ---
-<Base title="The Deck · Silicon Deck" description="Filter FPGA board cards by vendor, skill, and price band." current="/deck">
+<Base title="The Deck · Silicon Deck" description="Filter FPGA board cards by vendor and skill level." current="/deck">
   <section class="hero">
     <h1>The Deck</h1>
-    <p class="lede">Fifteen board cards. Higher stat bars are better. A higher Value means a lower price. Value shows n/a when no usable price was recorded.</p>
+    <p class="lede">Open a card for specs, price, and first steps. Higher bars are better. A higher Value means a lower price.</p>
   </section>
   <form class="filters" id="filters">
     <label>Vendor
@@ -26,17 +26,6 @@ import { boards } from "../lib/catalog";
         <option value="advanced">Advanced</option>
       </select>
     </label>
-    <label>Price band
-      <select name="price">
-        <option value="">All prices</option>
-        <option value="under-50">Under $50</option>
-        <option value="50-100">$50 to $100</option>
-        <option value="100-200">$100 to $200</option>
-        <option value="200-plus">$200 and up</option>
-        <option value="other-currency">Other currency</option>
-        <option value="check-seller">Check seller</option>
-      </select>
-    </label>
   </form>
   <p id="deck-count" class="note" aria-live="polite">{boards.length} cards</p>
   <div class="deck" id="deck">
@@ -50,28 +39,16 @@ import { boards } from "../lib/catalog";
       const data = new FormData(form);
       const vendor = data.get("vendor");
       const skill = data.get("skill");
-      const price = data.get("price");
       let shown = 0;
       for (const card of cards) {
         const okVendor = !vendor || card.dataset.vendor === vendor;
         const okSkill = !skill || card.dataset.skill.split(" ").includes(skill);
-        const okPrice = !price || card.dataset.price === price;
-        const show = okVendor && okSkill && okPrice;
+        const show = okVendor && okSkill;
         card.hidden = !show;
         if (show) shown += 1;
       }
       count.textContent = `${shown} card${shown === 1 ? "" : "s"}`;
     }
     form.addEventListener("change", apply);
-    document.getElementById("deck").addEventListener("click", (event) => {
-      const button = event.target.closest("button.flip");
-      if (!button) return;
-      const card = button.closest(".card");
-      const flipped = card.classList.toggle("is-flipped");
-      card.querySelectorAll("button.flip").forEach((item) => {
-        item.setAttribute("aria-pressed", flipped ? "true" : "false");
-        item.textContent = flipped ? "Show front" : "Flip card";
-      });
-    });
   </script>
 </Base>

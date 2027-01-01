@@ -1,19 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
-import { boards, linkTerms } from "../lib/catalog";
 ---
 <Base title="Silicon Deck" description="Beginner FPGA boards presented as collectible cards." current="/">
   <section class="hero">
-    <h1>Pick a board. Load a bitstream. Make the LEDs do something.</h1>
-    <p class="lede" set:html={linkTerms("Silicon Deck turns beginner FPGA boards into game-style cards. Compare logic, memory, I/O, ease, and value, then follow a short path from blink to VGA.")} />
-    <p>
+    <h1>Choose a board. Start with a blink.</h1>
+    <p class="lede">Silicon Deck turns beginner FPGA boards into simple cards, so a first kit is easier to pick.</p>
+    <p class="actions">
       <a class="btn" href="/find">Find My Kit</a>
-      <a class="btn secondary" href="/deck">Open the Deck</a>
+      <a href="/deck">Open the Deck</a>
     </p>
-    <p class="note">{boards.length} boards in the deck. Stats and prices come from the hand-checked board file dated 2026-12-31.</p>
-  </section>
-  <section class="panel">
-    <h2>How to use the deck</h2>
-    <p>Filter the cards by vendor, skill, and price band. Open a card for specs, tools, and first steps. Words with a dotted underline open a glossary note.</p>
   </section>
 </Base>
