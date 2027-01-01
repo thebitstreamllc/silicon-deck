@@ -6,7 +6,7 @@ import { loadYaml } from "../lib/load";
 const data = loadYaml<{ categories: Array<{ id: string; name: string; blurb: string; tools: Array<{ name: string; maker: string; url: string; blurb: string }> }> }>("tools.yaml");
 ---
 <Base title="Toolbox · Silicon Deck" description="FPGA tools for vendor flows, open-source flows, simulation, and registers." current="/toolbox">
-  <section class="hero">
+  <section class="directory">
     <h1>Toolbox</h1>
     <p class="lede">Links go to the tool makers. Silicon Deck does not host the tools.</p>
   </section>

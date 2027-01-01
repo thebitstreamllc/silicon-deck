@@ -9,11 +9,9 @@ interface Props {
 
 const { title, description, current = "" } = Astro.props;
 const links = [
-  ["/deck", "Deck"],
-  ["/find", "Find My Kit"],
-  ["/build", "Build"],
+  ["/", "Boards"],
   ["/toolbox", "Toolbox"],
-  ["/glossary", "Glossary"],
+  ["/about", "About"],
 ];
 ---
 <!doctype html>
@@ -29,7 +27,7 @@ const links = [
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/">Silicon Deck</a>
+        <a class="brand" href="/"><span class="pixel" aria-hidden="true"></span>Silicon Deck</a>
         <nav class="desktop" aria-label="Primary">
           {links.map(([href, label]) => (
             <a href={href} aria-current={current === href ? "page" : undefined}>{label}</a>
@@ -50,8 +48,14 @@ const links = [
     </main>
     <footer class="site-footer">
       <div class="wrap">
+        <p class="footer-links">
+          <a href="/toolbox">Toolbox</a>
+          <a href="/glossary">Glossary</a>
+          <a href="/disclosure">Disclosure</a>
+          <a href="/licenses">Font licenses</a>
+        </p>
+        <p>Some links may be affiliate links. We may earn a commission at no extra cost to you.</p>
         <p>Silicon Deck is a prototype from Joey Reed of The Bitstream LLC. Board names are trademarks of their owners. This site is not affiliated with the board makers named here.</p>
-        <p>Hand-curated specs. No live prices, accounts, or analytics. <a href="/licenses">Font licenses</a>.</p>
       </div>
     </footer>
     <div id="term-popover" class="popover" hidden role="dialog" aria-modal="false" aria-labelledby="term-title">

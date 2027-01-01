@@ -32,7 +32,16 @@ export type Price = {
   };
 };
 
+export type BuyLink = {
+  seller: string;
+  url: string;
+  affiliate_url: string;
+  price_note: string;
+  checked: string;
+};
+
 export type Board = {
+  buy_links: BuyLink[];
   id: string;
   name: string;
   maker: string;
@@ -119,6 +128,50 @@ export function skillTags(skill: string): string[] {
   if (text.includes("intermediate")) tags.push("intermediate");
   if (text.includes("advanced")) tags.push("advanced");
   return tags;
+}
+
+export function priceBandLabel(board: Board): string {
+  const price = board.price;
+  if (price.display === "check seller" || price.status === "unverified" || price.verified === false) {
+    return "check seller";
+  }
+  if (price.currency === "EUR") return "€200+";
+  const amount = price.amount;
+  if (typeof amount !== "number") return "check seller";
+  if (amount < 50) return "Under $50";
+  if (amount < 100) return "$50–$100";
+  if (amount < 200) return "$100–$200";
+  return "$200+";
+}
+
+export function checkedDate(board: Board): string {
+  return board.price.date || board.buy_links[0]?.checked || "";
+}
+
+type AffiliateConfig = {
+  programs: Record<string, { tag?: string; param?: string }>;
+};
+
+const affiliates = loadYaml<AffiliateConfig>("affiliates.yaml", "src/config");
+
+export function resolveBuyLink(link: BuyLink): { href: string; affiliate: boolean } {
+  const explicit = link.affiliate_url?.trim();
+  if (explicit) return { href: explicit, affiliate: true };
+
+  const seller = link.seller.toLowerCase();
+  const program = seller.includes("amazon")
+    ? affiliates.programs.amazon
+    : seller.includes("digi-key") || seller.includes("digikey")
+      ? affiliates.programs.digikey
+      : seller.includes("mouser")
+        ? affiliates.programs.mouser
+        : affiliates.programs.other;
+  const tag = program?.tag?.trim();
+  if (!tag) return { href: link.url, affiliate: false };
+
+  const url = new URL(link.url);
+  url.searchParams.set(program?.param || "tag", tag);
+  return { href: url.toString(), affiliate: true };
 }
 
 export function priceBand(board: Board): string {

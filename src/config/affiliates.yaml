@@ -1,0 +1,12 @@
+# Fill these in when an affiliate program is approved.
+# Leave a tag empty to keep using the plain store URL.
+programs:
+  amazon:
+    tag: ""
+    param: tag
+  digikey:
+    tag: ""
+  mouser:
+    tag: ""
+  other:
+    tag: ""

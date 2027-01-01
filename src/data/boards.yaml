@@ -82,6 +82,12 @@ boards:
     sources:
       - https://digilent.com/shop/pynq-z1-python-productivity-for-zynq-7000-arm-fpga-soc/
       - https://github.com/openXC7/nextpnr-xilinx
+    buy_links:
+      - seller: Digilent
+        url: https://digilent.com/shop/pynq-z1-python-productivity-for-zynq-7000-arm-fpga-soc/
+        affiliate_url: ""
+        price_note: "$200+"
+        checked: "2026-12-31"
   - id: pynq-z2
     name: PYNQ-Z2
     maker: TUL / Sparkle
@@ -138,6 +144,17 @@ boards:
       - https://www.amd.com/en/corporate/university-program/aup-boards/pynq-z2.html
       - https://www.dfrobot.com/product-1838.html
       - https://github.com/openXC7/nextpnr-xilinx
+    buy_links:
+      - seller: DFRobot
+        url: https://www.dfrobot.com/product-1838.html
+        affiliate_url: ""
+        price_note: "$200+"
+        checked: "2026-12-31"
+      - seller: AMD
+        url: https://www.amd.com/en/corporate/university-program/aup-boards/pynq-z2.html
+        affiliate_url: ""
+        price_note: "check seller"
+        checked: "2026-12-31"
   - id: basys-3
     name: Basys 3
     maker: Digilent
@@ -189,6 +206,12 @@ boards:
     sources:
       - https://digilent.com/shop/basys-3-artix-7-fpga-trainer-board-recommended-for-introductory-users/
       - https://github.com/openXC7/nextpnr-xilinx
+    buy_links:
+      - seller: Digilent
+        url: https://digilent.com/shop/basys-3-artix-7-fpga-trainer-board-recommended-for-introductory-users/
+        affiliate_url: ""
+        price_note: "$100–$200"
+        checked: "2026-12-31"
   - id: arty-a7-100t
     name: Arty A7-100T
     maker: Digilent
@@ -240,6 +263,12 @@ boards:
     sources:
       - https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/
       - https://github.com/openXC7/nextpnr-xilinx
+    buy_links:
+      - seller: Digilent
+        url: https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/
+        affiliate_url: ""
+        price_note: "$200+"
+        checked: "2026-12-31"
   - id: arty-s7
     name: Arty S7-25
     maker: Digilent
@@ -289,6 +318,12 @@ boards:
     sources:
       - https://digilent.com/shop/arty-s7-spartan-7-fpga-development-board/
       - https://github.com/openXC7/nextpnr-xilinx
+    buy_links:
+      - seller: Digilent
+        url: https://digilent.com/shop/arty-s7-spartan-7-fpga-development-board/
+        affiliate_url: ""
+        price_note: "$100–$200"
+        checked: "2026-12-31"
   - id: icebreaker
     name: iCEBreaker
     maker: 1BitSquared
@@ -339,6 +374,12 @@ boards:
     sources:
       - https://docs.icebreaker-fpga.org/hardware/icebreaker/
       - https://1bitsquared.com/collections/fpga
+    buy_links:
+      - seller: 1BitSquared
+        url: https://1bitsquared.com/products/icebreaker
+        affiliate_url: ""
+        price_note: "$50–$100"
+        checked: "2026-12-31"
   - id: upduino
     name: UPduino v3.1
     maker: tinyVision.ai
@@ -385,6 +426,12 @@ boards:
     official_url: https://tinyvision.ai/products/fpga-development-board-upduino-v3-1
     sources:
       - https://tinyvision.ai/products/fpga-development-board-upduino-v3-1
+    buy_links:
+      - seller: tinyVision.ai
+        url: https://tinyvision.ai/products/fpga-development-board-upduino-v3-1
+        affiliate_url: ""
+        price_note: "Under $50"
+        checked: "2026-12-31"
   - id: ulx3s
     name: ULX3S (85F)
     maker: Radiona
@@ -445,6 +492,12 @@ boards:
       - https://www.envox.eu/product/ulx3s
     stat_notes:
       - stats.value is based on the unverified USD conversion
+    buy_links:
+      - seller: EEZ
+        url: https://www.envox.eu/product/ulx3s
+        affiliate_url: ""
+        price_note: "€200+"
+        checked: "2026-12-31"
   - id: orangecrab
     name: OrangeCrab (25F)
     maker: Good Stuff Department / GroupGets
@@ -497,6 +550,12 @@ boards:
     sources:
       - https://github.com/orangecrab-fpga/orangecrab-hardware
       - https://1bitsquared.com/collections/fpga
+    buy_links:
+      - seller: 1BitSquared
+        url: https://1bitsquared.com/products/orangecrab
+        affiliate_url: ""
+        price_note: "$100–$200"
+        checked: "2026-12-31"
   - id: tang-nano-9k
     name: Tang Nano 9K
     maker: Sipeed
@@ -554,6 +613,12 @@ boards:
     stat_notes:
       - stats.value is based on an older reference price; current price is
         unverified
+    buy_links:
+      - seller: Sipeed
+        url: https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html
+        affiliate_url: ""
+        price_note: "check seller"
+        checked: "2026-12-31"
   - id: tang-nano-20k
     name: Tang Nano 20K
     maker: Sipeed
@@ -613,6 +678,12 @@ boards:
     stat_notes:
       - stats.value is based on an older reference price; current price is
         unverified
+    buy_links:
+      - seller: Sipeed
+        url: https://wiki.sipeed.com/nano20k
+        affiliate_url: ""
+        price_note: "check seller"
+        checked: "2026-12-31"
   - id: tang-primer-20k
     name: Tang Primer 20K Dock
     maker: Sipeed
@@ -670,6 +741,12 @@ boards:
       - https://github.com/YosysHQ/apicula
     stat_notes:
       - stats.value is null (shown as n/a) because no USD price was available
+    buy_links:
+      - seller: Sipeed
+        url: https://wiki.sipeed.com/hardware/en/tang/tang-primer-20k/start.html
+        affiliate_url: ""
+        price_note: "check seller"
+        checked: "2026-12-31"
   - id: xyloni
     name: Xyloni
     maker: Efinix
@@ -718,6 +795,12 @@ boards:
       - https://www.efinixinc.com/products-efinity.html
     stat_notes:
       - stats.value is null (shown as n/a) because no USD price was available
+    buy_links:
+      - seller: Efinix
+        url: https://www.efinixinc.com/products-devkits-xyloni.html
+        affiliate_url: ""
+        price_note: "check seller"
+        checked: "2026-12-31"
   - id: trion-t20
     name: Trion T20 BGA256 Dev Kit
     maker: Efinix
@@ -771,6 +854,12 @@ boards:
       - https://www.efinixinc.com/shop/t20.php
       - https://www.electronicsdatasheets.com/manufacturers/efinix-inc-/parts/t20f256c-dk
       - https://www.efinixinc.com/products-efinity.html
+    buy_links:
+      - seller: Efinix
+        url: https://www.efinixinc.com/products-devkits-triont20.html
+        affiliate_url: ""
+        price_note: "$100–$200"
+        checked: "2026-12-31"
   - id: ti60-f225
     name: Titanium Ti60 F225 Dev Kit
     maker: Efinix
@@ -819,3 +908,9 @@ boards:
       - https://www.efinixinc.com/products-efinity.html
     stat_notes:
       - stats.value is null (shown as n/a) because no USD price was available
+    buy_links:
+      - seller: Efinix
+        url: https://www.efinixinc.com/products-devkits-titaniumti60f225.html
+        affiliate_url: ""
+        price_note: "check seller"
+        checked: "2026-12-31"

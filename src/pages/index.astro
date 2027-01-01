@@ -1,13 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
+import BoardDirectory from "../components/BoardDirectory.astro";
 ---
-<Base title="Silicon Deck" description="Beginner FPGA boards presented as collectible cards." current="/">
-  <section class="hero">
-    <h1>Choose a board. Start with a blink.</h1>
-    <p class="lede">Silicon Deck turns beginner FPGA boards into simple cards, so a first kit is easier to pick.</p>
-    <p class="actions">
-      <a class="btn" href="/find">Find My Kit</a>
-      <a href="/deck">Open the Deck</a>
-    </p>
-  </section>
+<Base title="Silicon Deck" description="A directory of beginner FPGA boards, with specs and checked price bands." current="/">
+  <BoardDirectory />
 </Base>

@@ -1,10 +1,10 @@
 # Silicon Deck
 
-A static prototype of Silicon Deck, an FPGA education site from Joey Reed of The Bitstream LLC. Boards are shown as collectible 8-bit cards.
+A static FPGA board directory from Joey Reed of The Bitstream LLC.
 
 ## Stack
 
-Astro builds a static site. Board, tool, glossary, path, quiz, and getting-started content lives in `src/data/*.yaml`, so the cards can change without rewriting pages.
+Astro builds a static site. Board, tool, glossary, and getting-started content lives in YAML.
 
 ## Develop
 
@@ -20,10 +20,10 @@ npm run preview
 
 ## Data
 
-`src/data/boards.yaml` is the source of truth for the 15 boards. Keep `check seller` and `unverified` values as written. Stat scores, including Value, are stored in that file and are not recalculated by the site. A null Value is shown as n/a.
+`src/data/boards.yaml` is the source of truth for the 15 boards. Specs and stat values are stored there and are not recalculated. Keep `check seller` and `unverified` values as written.
 
-Price bands on the Deck are filters only. They use a verified USD amount when the board file has one. Boards marked `check seller` stay in the check-seller band. ULX3S is listed in euros, so it uses the other-currency band.
+Each board has a `buy_links` list. A button uses `affiliate_url` when that field is set, and otherwise uses `url`. Affiliate program tags live in `src/config/affiliates.yaml` and start empty.
 
-## Art and fonts
+The home page shows price bands with the checked date. It does not show live prices.
 
-Board pictures are original SVG pixel art in `public/art`. Fonts are self-hosted in `public/fonts`, with OFL texts in `public/licenses`.
+Find My Kit and the learning paths remain in the repo, but they are not linked from the site.
