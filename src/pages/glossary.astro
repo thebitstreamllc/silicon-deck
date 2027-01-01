@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import { terms } from "../lib/catalog";
+---
+<Base title="Glossary · Silicon Deck" description="Plain-language FPGA terms." current="/glossary">
+  <section class="hero">
+    <h1>Glossary</h1>
+    <p class="lede">Short definitions for the words that show up on the cards and the build paths.</p>
+  </section>
+  <ul class="glossary-list">
+    {terms.map((term) => (
+      <li id={term.id}>
+        <h2>{term.term}</h2>
+        <p class="note">{term.short}</p>
+        <p>{term.definition}</p>
+      </li>
+    ))}
+  </ul>
+</Base>

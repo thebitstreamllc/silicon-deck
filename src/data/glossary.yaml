@@ -1,0 +1,111 @@
+terms:
+  - id: lut
+    term: LUT
+    aliases: [LUT, LUTs, LUT4]
+    short: Look-up table
+    definition: A small memory inside an FPGA that stores the output for every combination of its inputs. Designs are built by wiring many LUTs together. A higher LUT count means more room for logic.
+  - id: bram
+    term: Block RAM
+    aliases: [block RAM, Block RAM, BSRAM, block SRAM]
+    short: On-chip memory blocks
+    definition: Dedicated RAM blocks inside the FPGA, separate from the LUTs. They hold tables, frame buffers, and processor memories without using up logic.
+  - id: pmod
+    term: Pmod
+    aliases: [Pmod, PMOD, Pmods]
+    short: Peripheral module port
+    definition: A small pin header, often 6 or 12 pins, used to plug add-on boards such as displays, buttons, or converters into an FPGA board.
+  - id: csr
+    term: CSR
+    aliases: [CSR, CSRs]
+    short: Control and status register
+    definition: A register that software or a host reads and writes to configure a hardware block or to check what it is doing.
+  - id: axi
+    term: AXI
+    aliases: [AXI]
+    short: A common on-chip bus
+    definition: A widely used interface for moving data between blocks inside a chip, including between a processor and FPGA logic on Zynq devices.
+  - id: bitstream
+    term: Bitstream
+    aliases: [bitstream, bitstreams]
+    short: The file that configures an FPGA
+    definition: The binary file produced by the tools after synthesis and place-and-route. Loading a bitstream sets the FPGA's LUTs, wiring, and memory contents.
+  - id: pll
+    term: PLL
+    aliases: [PLL, PLLs]
+    short: Phase-locked loop
+    definition: A clock circuit that multiplies or divides an input clock and keeps the result locked to it. Boards use PLLs when a design needs a clock the onboard oscillator does not provide directly.
+  - id: constraints
+    term: Constraints
+    aliases: [constraints, constraint, XDC]
+    short: Pin and timing rules
+    definition: A file that tells the tools which FPGA pin connects to which board signal, and what timing the design must meet. Without pin constraints, a bitstream may build but the LEDs and buttons will not match the board.
+  - id: hdl
+    term: HDL
+    aliases: [HDL]
+    short: Hardware description language
+    definition: A language such as Verilog or VHDL that describes digital hardware. The tools turn that description into a circuit, not into a program that a CPU runs line by line.
+  - id: fpga
+    term: FPGA
+    aliases: [FPGA, FPGAs]
+    short: Field-programmable gate array
+    definition: A chip whose logic can be rewired after it is manufactured. You load a bitstream to turn it into the circuit you designed.
+  - id: synthesis
+    term: Synthesis
+    aliases: [synthesis, synthesize]
+    short: HDL to a netlist
+    definition: The step that turns HDL into a network of LUTs, flip-flops, and memories. Place-and-route then assigns that network to real locations on the chip.
+  - id: place-and-route
+    term: Place and route
+    aliases: [place-and-route, place and route]
+    short: Fitting the design onto the chip
+    definition: The step that chooses where each piece of logic sits and how the wires between those pieces run.
+  - id: flip-flop
+    term: Flip-flop
+    aliases: [flip-flop, flip-flops, Flip-Flop]
+    short: A one-bit memory
+    definition: A circuit that stores one bit and updates it on a clock edge. Registers and state machines are built from flip-flops.
+  - id: dsp
+    term: DSP slice
+    aliases: [DSP, DSP slice, DSP slices, multiplier, multipliers]
+    short: A hardware math block
+    definition: A dedicated multiply or multiply-accumulate block. Signal processing and video filters use these so the design does not spend LUTs on arithmetic.
+  - id: jtag
+    term: JTAG
+    aliases: [JTAG]
+    short: A debug and programming port
+    definition: A standard serial port used to load bitstreams, inspect a running chip, and talk to debuggers. Many boards include a USB-to-JTAG chip so a cable is enough.
+  - id: uart
+    term: UART
+    aliases: [UART]
+    short: A simple serial link
+    definition: A two-wire serial connection, transmit and receive, often bridged to USB so a board can print messages to a terminal.
+  - id: pwm
+    term: PWM
+    aliases: [PWM]
+    short: Pulse-width modulation
+    definition: A digital output that switches quickly. Changing how long the signal stays high changes the average level, which can dim an LED or set a motor speed.
+  - id: vga
+    term: VGA
+    aliases: [VGA]
+    short: An analog video output
+    definition: A video standard that sends red, green, blue, and sync signals. Some trainer boards expose a VGA connector so a design can draw on a monitor.
+  - id: gpio
+    term: GPIO
+    aliases: [GPIO]
+    short: General-purpose input/output
+    definition: Pins that a design can use as inputs or outputs, such as LEDs, buttons, and header pins.
+  - id: soc
+    term: SoC
+    aliases: [SoC]
+    short: System on a chip
+    definition: A chip that combines a processor with FPGA logic or other peripherals. PYNQ boards use a Zynq SoC, so a design can mix Python on the processor with hardware in the fabric.
+  - id: ddr
+    term: DDR
+    aliases: [DDR, DDR3, DDR3L]
+    short: External memory on the board
+    definition: Fast RAM chips soldered next to the FPGA. They hold much more data than block RAM, at the cost of a memory controller in the design.
+  - id: open-flow
+    term: Open-source flow
+    aliases: [open-source flow, open source flow]
+    short: Free tools from HDL to bitstream
+    definition: A toolchain such as Yosys plus nextpnr that can build a bitstream without a vendor suite, on the chips those projects support.

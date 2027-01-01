@@ -1,0 +1,62 @@
+questions:
+  - id: experience
+    prompt: How much digital design have you done?
+    options:
+      - id: none
+        label: None yet. I want a first blink.
+      - id: some
+        label: I have used a microcontroller or written a little HDL.
+      - id: lots
+        label: I have built FPGA designs before.
+  - id: budget
+    prompt: What budget feels right for a first board?
+    help: Prices move. The quiz uses the hand-checked amounts in the board data, and skips boards whose current price is unverified when you pick a tight budget.
+    options:
+      - id: tight
+        label: Under about $50
+      - id: mid
+        label: About $50 to $150
+      - id: open
+        label: Over $150 is fine if the board fits
+      - id: unsure
+        label: I am not sure yet
+  - id: interest
+    prompt: What do you most want to build first?
+    options:
+      - id: video
+        label: Video on a monitor
+      - id: audio
+        label: Audio
+      - id: retro
+        label: Retro games or old computers
+      - id: robotics
+        label: Robotics and gadgets
+      - id: cpu
+        label: A small CPU
+      - id: dsp
+        label: Signal processing
+  - id: tools
+    prompt: Do you want an open-source toolchain?
+    options:
+      - id: open
+        label: Yes. I want Yosys and nextpnr if the board supports them.
+      - id: either
+        label: Either is fine.
+      - id: vendor
+        label: I am happy to use the vendor tools.
+  - id: python
+    prompt: Would you rather start in Python than in HDL?
+    options:
+      - id: yes
+        label: Yes. Python first.
+      - id: no
+        label: No. I want to learn HDL.
+      - id: later
+        label: HDL is fine, and Python can come later.
+  - id: classroom
+    prompt: Do you want lots of switches and LEDs on the board itself?
+    options:
+      - id: yes
+        label: Yes. I want to wire ideas with the parts already on the board.
+      - id: no
+        label: No. Headers and a USB cable are enough.

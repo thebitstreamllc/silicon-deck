@@ -1,0 +1,821 @@
+# Silicon Deck prototype board data
+researched: 2026-12-31
+source_page: https://cursor.com/canvas/store-d3c1a887-4471-43fd-a3b8-70a352fe068a/66aaa608-1f3c-4a2e-b784-8751a8735f54
+notes:
+  - Static, hand-curated data. No live prices.
+  - Skills and the Ease stat are editorial judgments. All stats run from 1 to
+    10; higher is better, and a higher Value means cheaper.
+  - Use the stats stored here. The research Page contains two conflicting
+    descriptions of the Value calculation; see card-spec.md.
+  - Status Available reflects a product listing and does not necessarily confirm
+    current stock. Statuses are specific to the sellers noted.
+  - Everything is based on the research Page. Blurbs are original wording.
+vendors:
+  AMD:
+    main: "#D84848"
+    dark: "#8C2020"
+    label: AMD / Xilinx
+  Lattice:
+    main: "#4C9A4C"
+    dark: "#245C24"
+    label: Lattice
+  Gowin:
+    main: "#F0B428"
+    dark: "#9C6C10"
+    label: Gowin
+  Efinix:
+    main: "#9C5CD0"
+    dark: "#5C2C8C"
+    label: Efinix
+boards:
+  - id: pynq-z1
+    name: PYNQ-Z1
+    maker: TUL, sold by Digilent
+    vendor: AMD
+    family: Zynq-7000
+    type: AMD / Xilinx · Zynq-7000
+    fpga_part: XC7Z020-1CLG400C
+    logic:
+      description: 53,200 LUTs (13,300 slices × 4)
+      stat_input: 53200
+    memory:
+      description: 630 KB block RAM; 512 MB DDR3
+      stat_input_mb: 512.63
+    io:
+      - 2 Pmod
+      - Arduino header
+      - HDMI in/out
+      - audio
+      - GbE
+      - 4 LEDs
+      - 2 RGB LEDs
+      - 4 buttons
+      - 2 switches
+    io_description: 2 Pmod, Arduino header, HDMI in/out, audio, GbE, 4 LEDs, 2 RGB
+      LEDs, 4 buttons, 2 switches
+    io_points: 9
+    toolchain:
+      - Vivado
+      - PYNQ (Python/Jupyter)
+    free_tools: true
+    free_tools_note: Yes, Vivado Standard/WebPACK is free
+    open_source_flow: experimental (openXC7/nextpnr-xilinx); Vivado is the practical free tool
+    price:
+      display: $322
+      amount: 322
+      currency: USD
+      source: https://digilent.com/shop/pynq-z1-python-productivity-for-zynq-7000-arm-fpga-soc/
+      date: 2026-12-31
+      verified: true
+    status: Available
+    status_note: Listed for sale
+    skill_level: Beginner (Python) to intermediate (HDL)
+    stats:
+      logic: 7
+      memory: 10
+      io: 10
+      ease: 8
+      value: 1
+    blurb: Drive the FPGA from Python in a notebook. HDMI in and out make video
+      projects easy to see.
+    official_url: https://digilent.com/shop/pynq-z1-python-productivity-for-zynq-7000-arm-fpga-soc/
+    sources:
+      - https://digilent.com/shop/pynq-z1-python-productivity-for-zynq-7000-arm-fpga-soc/
+      - https://github.com/openXC7/nextpnr-xilinx
+  - id: pynq-z2
+    name: PYNQ-Z2
+    maker: TUL / Sparkle
+    vendor: AMD
+    family: Zynq-7000
+    type: AMD / Xilinx · Zynq-7000
+    fpga_part: XC7Z020-1CLG400C
+    logic:
+      description: 53,200 LUTs (13,300 slices × 4)
+      stat_input: 53200
+    memory:
+      description: 630 KB block RAM; 512 MB DDR3
+      stat_input_mb: 512.63
+    io:
+      - 2 Pmod
+      - Arduino header
+      - Raspberry Pi connector
+      - HDMI in/out
+      - audio
+      - GbE
+    io_description: 2 Pmod, Arduino header, Raspberry Pi connector, HDMI in/out, audio, GbE
+    io_points: 9
+    toolchain:
+      - Vivado
+      - PYNQ (Python/Jupyter)
+    free_tools: true
+    free_tools_note: Yes, Vivado Standard is free
+    open_source_flow: experimental (openXC7/nextpnr-xilinx); Vivado is the practical free tool
+    price:
+      display: $259
+      amount: 259
+      currency: USD
+      source: https://www.dfrobot.com/product-1838.html
+      date: 2026-12-31
+      verified: true
+      academic:
+        amount: 129
+        currency: USD
+        source: https://www.amd.com/en/corporate/university-program/aup-boards/pynq-z2.html
+        date: 2026-12-31
+    status: Available
+    status_note: Listed for sale at DFRobot
+    skill_level: Beginner (Python) to intermediate (HDL)
+    stats:
+      logic: 7
+      memory: 10
+      io: 10
+      ease: 8
+      value: 1
+    blurb: The PYNQ-Z1's sibling, with a Raspberry Pi connector added for extra
+      add-ons.
+    official_url: https://www.amd.com/en/corporate/university-program/aup-boards/pynq-z2.html
+    sources:
+      - https://www.amd.com/en/corporate/university-program/aup-boards/pynq-z2.html
+      - https://www.dfrobot.com/product-1838.html
+      - https://github.com/openXC7/nextpnr-xilinx
+  - id: basys-3
+    name: Basys 3
+    maker: Digilent
+    vendor: AMD
+    family: Artix-7
+    type: AMD / Xilinx · Artix-7
+    fpga_part: XC7A35T-1CPG236C
+    logic:
+      description: 20,800 LUTs (5,200 slices × 4)
+      stat_input: 20800
+    memory:
+      description: 1,800 Kbits block RAM; no DDR
+      stat_input_mb: 0.225
+    io:
+      - 4 Pmod
+      - VGA
+      - USB HID host
+      - 16 switches
+      - 16 LEDs
+      - 5 buttons
+      - 4-digit 7-segment
+    io_description: 4 Pmod, VGA, USB HID host, 16 switches, 16 LEDs, 5 buttons,
+      4-digit 7-segment
+    io_points: 7
+    toolchain:
+      - Vivado
+    free_tools: true
+    free_tools_note: Yes, Vivado Standard is free
+    open_source_flow: experimental (openXC7/nextpnr-xilinx); Vivado is the practical free tool
+    price:
+      display: $165
+      amount: 165
+      currency: USD
+      source: https://digilent.com/shop/basys-3-artix-7-fpga-trainer-board-recommended-for-introductory-users/
+      date: 2026-12-31
+      verified: true
+    status: Available
+    status_note: Listed for sale
+    skill_level: Beginner
+    stats:
+      logic: 4
+      memory: 2
+      io: 8
+      ease: 10
+      value: 3
+    blurb: A classroom trainer with switches, LEDs, and a 7-segment display built
+      in, so first designs need no extra parts.
+    official_url: https://digilent.com/shop/basys-3-artix-7-fpga-trainer-board-recommended-for-introductory-users/
+    sources:
+      - https://digilent.com/shop/basys-3-artix-7-fpga-trainer-board-recommended-for-introductory-users/
+      - https://github.com/openXC7/nextpnr-xilinx
+  - id: arty-a7-100t
+    name: Arty A7-100T
+    maker: Digilent
+    vendor: AMD
+    family: Artix-7
+    type: AMD / Xilinx · Artix-7
+    fpga_part: XC7A100TCSG324-1
+    logic:
+      description: 63,400 LUTs (101,440 logic cells)
+      stat_input: 63400
+    memory:
+      description: 4,860 Kbits block RAM; 256 MB DDR3L
+      stat_input_mb: 256.61
+    io:
+      - 4 Pmod
+      - Arduino header
+      - 10/100 Ethernet
+      - 4 switches
+      - 4 buttons
+      - 4 LEDs
+      - 4 RGB LEDs
+    io_description: 4 Pmod, Arduino header, 10/100 Ethernet, 4 switches, 4 buttons,
+      4 LEDs, 4 RGB LEDs
+    io_points: 7
+    toolchain:
+      - Vivado (WebPACK)
+    free_tools: true
+    free_tools_note: Yes, WebPACK is free
+    open_source_flow: experimental (openXC7/nextpnr-xilinx); Vivado is the practical free tool
+    price:
+      display: $322
+      amount: 322
+      currency: USD
+      source: https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/
+      date: 2026-12-31
+      verified: true
+    status: Available
+    status_note: Listed; the Arty A7-35T variant is retired
+    skill_level: Intermediate
+    stats:
+      logic: 7
+      memory: 9
+      io: 8
+      ease: 7
+      value: 1
+    blurb: A roomy Artix-7 board with Arduino and Pmod expansion and enough logic
+      for soft processors.
+    official_url: https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/
+    sources:
+      - https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/
+      - https://github.com/openXC7/nextpnr-xilinx
+  - id: arty-s7
+    name: Arty S7-25
+    maker: Digilent
+    vendor: AMD
+    family: Spartan-7
+    type: AMD / Xilinx · Spartan-7
+    fpga_part: XC7S25-CSGA324
+    logic:
+      description: 14,600 LUTs (3,650 slices × 4)
+      stat_input: 14600
+    memory:
+      description: 1,620 Kbits block RAM; 256 MB DDR3L
+      stat_input_mb: 256.2
+    io:
+      - 4 Pmod
+      - Arduino header
+      - 4 switches
+      - 4 buttons
+      - 4 LEDs
+      - 2 RGB LEDs
+    io_description: 4 Pmod, Arduino header, 4 switches, 4 buttons, 4 LEDs, 2 RGB LEDs
+    io_points: 7
+    toolchain:
+      - Vivado (WebPACK)
+    free_tools: true
+    free_tools_note: Yes, WebPACK is free
+    open_source_flow: experimental (openXC7/nextpnr-xilinx); Vivado is the practical free tool
+    price:
+      display: From $129
+      amount: 129
+      currency: USD
+      source: https://digilent.com/shop/arty-s7-spartan-7-fpga-development-board/
+      date: 2026-12-31
+      verified: true
+      note: S7-50 price not shown separately
+    status: Available
+    status_note: Listed for sale; also sold as S7-50
+    skill_level: Beginner to intermediate
+    stats:
+      logic: 3
+      memory: 9
+      io: 8
+      ease: 7
+      value: 3
+    blurb: "The budget Arty: Arduino and Pmod headers plus 256 MB of DDR memory."
+    official_url: https://digilent.com/shop/arty-s7-spartan-7-fpga-development-board/
+    sources:
+      - https://digilent.com/shop/arty-s7-spartan-7-fpga-development-board/
+      - https://github.com/openXC7/nextpnr-xilinx
+  - id: icebreaker
+    name: iCEBreaker
+    maker: 1BitSquared
+    vendor: Lattice
+    family: iCE40 UltraPlus
+    type: Lattice · iCE40 UltraPlus
+    fpga_part: iCE40UP5K (SG48)
+    logic:
+      description: 5,280 logic cells (4-LUT)
+      stat_input: 5280
+    memory:
+      description: 128 Kbit block RAM + 1 Mbit SPRAM; 16 MB flash
+      stat_input_mb: 0.144
+    io:
+      - 3 Pmod (one on a snap-off section)
+      - RGB LED
+      - 2 LEDs
+      - button; snap-off adds 5 LEDs and 3 buttons
+    io_description: 3 Pmod (one on a snap-off section), RGB LED, 2 LEDs, button;
+      snap-off adds 5 LEDs and 3 buttons
+    io_points: 5
+    toolchain:
+      - Yosys + nextpnr + IceStorm
+      - iCEcube2
+    free_tools: true
+    free_tools_note: Yes, fully open-source flow
+    open_source_flow: supported (Yosys, nextpnr, IceStorm)
+    price:
+      display: $79.95
+      amount: 79.95
+      currency: USD
+      source: https://1bitsquared.com/collections/fpga
+      date: 2026-12-31
+      verified: true
+      note: Sold out
+    status: Sold out
+    status_note: Sold out at 1BitSquared on Dec 31, 2026
+    skill_level: Beginner
+    stats:
+      logic: 1
+      memory: 2
+      io: 6
+      ease: 6
+      value: 5
+    blurb: An open-hardware teaching board built for free tools, with Pmod ports and
+      a snap-off I/O section.
+    official_url: https://docs.icebreaker-fpga.org/hardware/icebreaker/
+    sources:
+      - https://docs.icebreaker-fpga.org/hardware/icebreaker/
+      - https://1bitsquared.com/collections/fpga
+  - id: upduino
+    name: UPduino v3.1
+    maker: tinyVision.ai
+    vendor: Lattice
+    family: iCE40 UltraPlus
+    type: Lattice · iCE40 UltraPlus
+    fpga_part: iCE40UP5K
+    logic:
+      description: 5,280 LUTs (5.3k)
+      stat_input: 5280
+    memory:
+      description: 120 Kbit DPRAM + 1 Mbit SPRAM
+      stat_input_mb: 0.143
+    io:
+      - All GPIO on Pmod-compatible 0.1 in headers
+      - RGB LED
+    io_description: All GPIO on Pmod-compatible 0.1 in headers, RGB LED
+    io_points: 3
+    toolchain:
+      - Yosys + nextpnr + IceStorm
+      - iCEcube2
+    free_tools: true
+    free_tools_note: Yes, fully open-source flow
+    open_source_flow: supported (Yosys, nextpnr, IceStorm)
+    price:
+      display: $36
+      amount: 36
+      currency: USD
+      source: https://tinyvision.ai/products/fpga-development-board-upduino-v3-1
+      date: 2026-12-31
+      verified: true
+      note: Sold out
+    status: Sold out
+    status_note: Sold out at tinyVision.ai on Dec 31, 2026
+    skill_level: Beginner to intermediate
+    stats:
+      logic: 1
+      memory: 2
+      io: 3
+      ease: 5
+      value: 7
+    blurb: A tiny, low-cost iCE40 board used in university courses, with every pin
+      on headers.
+    official_url: https://tinyvision.ai/products/fpga-development-board-upduino-v3-1
+    sources:
+      - https://tinyvision.ai/products/fpga-development-board-upduino-v3-1
+  - id: ulx3s
+    name: ULX3S (85F)
+    maker: Radiona
+    vendor: Lattice
+    family: ECP5
+    type: Lattice · ECP5
+    fpga_part: LFE5U-85F-6BG381C (also 12F/25F/45F)
+    logic:
+      description: 84K LUTs
+      stat_input: 84000
+    memory:
+      description: 32 MB SDRAM (85F)
+      stat_input_mb: 32.46
+    io:
+      - 56 GPIO
+      - Pmod-compatible
+      - GPDI video
+      - audio
+      - microSD
+      - 8 LEDs
+      - 7 buttons
+      - optional OLED and ESP32
+    io_description: 56 GPIO, Pmod-compatible, GPDI video, audio, microSD, 8 LEDs, 7
+      buttons, optional OLED and ESP32
+    io_points: 9
+    toolchain:
+      - Yosys + nextpnr + Project Trellis
+      - Lattice Diamond
+    free_tools: true
+    free_tools_note: Yes, open-source flow
+    open_source_flow: supported (Yosys, nextpnr, Project Trellis)
+    price:
+      display: €210
+      amount: 210
+      currency: EUR
+      source: https://www.envox.eu/product/ulx3s
+      date: 2026-12-31
+      verified: true
+      note: Excludes VAT; in stock
+      usd_conversion:
+        approximate_amount: 230
+        currency: USD
+        status: unverified
+    status: Available
+    status_note: In stock at EEZ (EU sales B2B only)
+    skill_level: Intermediate
+    stats:
+      logic: 8
+      memory: 7
+      io: 10
+      ease: 6
+      value: 2
+    blurb: An open-hardware ECP5 board packed with video, audio, buttons, and
+      storage, popular for retro-computer projects.
+    official_url: https://github.com/emard/ulx3s
+    sources:
+      - https://github.com/emard/ulx3s
+      - https://www.envox.eu/product/ulx3s
+    stat_notes:
+      - stats.value is based on the unverified USD conversion
+  - id: orangecrab
+    name: OrangeCrab (25F)
+    maker: Good Stuff Department / GroupGets
+    vendor: Lattice
+    family: ECP5
+    type: Lattice · ECP5
+    fpga_part: ECP5-25F (also 85F), csfBGA285
+    logic:
+      description: 24K LUTs
+      stat_input: 24000
+    memory:
+      description: 1,008 Kbit block RAM; 128 MB DDR3L (25F) or 512 MB (85F)
+      stat_input_mb: 128.15
+    io:
+      - Feather format
+      - 20 I/O on headers
+      - USB-C
+      - microSD
+      - RGB LED
+      - button
+      - LiPo charger
+    io_description: Feather format, 20 I/O on headers, USB-C, microSD, RGB LED,
+      button, LiPo charger
+    io_points: 3
+    toolchain:
+      - Yosys + nextpnr + Project Trellis
+    free_tools: true
+    free_tools_note: Yes, open-source flow
+    open_source_flow: supported (Yosys, nextpnr, Project Trellis)
+    price:
+      display: $119
+      amount: 119
+      currency: USD
+      source: https://1bitsquared.com/collections/fpga
+      date: 2026-12-31
+      verified: true
+      note: Price on the discontinued 1BitSquared listing
+    status: Discontinued
+    status_note: Discontinued at 1BitSquared
+    skill_level: Intermediate
+    stats:
+      logic: 5
+      memory: 8
+      io: 3
+      ease: 4
+      value: 4
+    blurb: A feather-sized ECP5 board with DDR3 memory and a battery charger, made
+      for open-source flows.
+    official_url: https://github.com/orangecrab-fpga/orangecrab-hardware
+    sources:
+      - https://github.com/orangecrab-fpga/orangecrab-hardware
+      - https://1bitsquared.com/collections/fpga
+  - id: tang-nano-9k
+    name: Tang Nano 9K
+    maker: Sipeed
+    vendor: Gowin
+    family: GW1NR-9
+    type: Gowin · GW1NR-9
+    fpga_part: GW1NR-LV9QN88PC6/I5
+    logic:
+      description: 8,640 LUT4
+      stat_input: 8640
+    memory:
+      description: 468 Kbit block SRAM; 64 Mbit PSRAM; 32 Mbit flash
+      stat_input_mb: 8.06
+    io:
+      - HDMI
+      - RGB and SPI screen connectors
+      - TF slot
+      - 6 LEDs
+      - 2 buttons
+      - 2×24 headers
+    io_description: HDMI, RGB and SPI screen connectors, TF slot, 6 LEDs, 2 buttons,
+      2×24 headers
+    io_points: 4
+    toolchain:
+      - Gowin EDA
+      - Yosys + nextpnr (Apicula)
+    free_tools: true
+    free_tools_note: Yes, Gowin Education edition and open-source flow
+    open_source_flow: supported (listed by Project Apicula)
+    price:
+      display: check seller
+      status: unverified
+      reference_price:
+        amount: 14.9
+        currency: USD
+        source: https://www.seeedstudio.com/Tang-Nano-9k-FPGA-board-Gowin-GW1NR-9-FPGA-8640-LUT4-6480-flip-flops-p-5381.html
+        date: 2026-12-31
+        note: Seeed listing, now discontinued there; current price unverified
+    status: unverified
+    status_note: Seeed listing discontinued; other sellers unverified
+    skill_level: Beginner
+    stats:
+      logic: 2
+      memory: 5
+      io: 4
+      ease: 7
+      value: 9
+    blurb: A very cheap board with HDMI output, so a first design can draw on a
+      monitor.
+    official_url: https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html
+    sources:
+      - https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html
+      - https://www.seeedstudio.com/Tang-Nano-9k-FPGA-board-Gowin-GW1NR-9-FPGA-8640-LUT4-6480-flip-flops-p-5381.html
+      - https://github.com/YosysHQ/apicula
+    stat_notes:
+      - stats.value is based on an older reference price; current price is
+        unverified
+  - id: tang-nano-20k
+    name: Tang Nano 20K
+    maker: Sipeed
+    vendor: Gowin
+    family: GW2AR-18
+    type: Gowin · GW2AR-18
+    fpga_part: GW2AR-LV18QN88C8/I7
+    logic:
+      description: 20,736 LUT4
+      stat_input: 20736
+    memory:
+      description: 828 Kbit block SRAM; 64 Mbit SDRAM; 64 Mbit flash
+      stat_input_mb: 8.1
+    io:
+      - HDMI
+      - RGB LCD connector
+      - TF slot
+      - 6 LEDs
+      - WS2812 RGB LED
+      - 2 buttons
+      - audio amp
+      - 2×20 headers
+    io_description: HDMI, RGB LCD connector, TF slot, 6 LEDs, WS2812 RGB LED, 2
+      buttons, audio amp, 2×20 headers
+    io_points: 5
+    toolchain:
+      - Gowin EDA
+      - Yosys + nextpnr (Apicula)
+    free_tools: true
+    free_tools_note: Yes, open-source flow supports it
+    open_source_flow: supported (listed by Project Apicula)
+    price:
+      display: check seller
+      status: unverified
+      reference_price:
+        amount: 25
+        currency: USD
+        source: https://www.cnx-software.com/2023/05/22/25-sipeed-tang-nano-20k-fpga-board-can-simulate-a-risc-v-core-run-linux-retro-games/
+        date: 2023-05
+        note: Launch price, May 2023; current price unverified
+    status: unverified
+    status_note: Current availability unverified
+    skill_level: Beginner
+    stats:
+      logic: 4
+      memory: 5
+      io: 6
+      ease: 7
+      value: 7
+    blurb: More logic than the 9K, plus HDMI, audio, and SDRAM, and a favorite for
+      retro-game projects.
+    official_url: https://wiki.sipeed.com/nano20k
+    sources:
+      - https://wiki.sipeed.com/nano20k
+      - https://www.cnx-software.com/2023/05/22/25-sipeed-tang-nano-20k-fpga-board-can-simulate-a-risc-v-core-run-linux-retro-games/
+      - https://github.com/YosysHQ/apicula
+    stat_notes:
+      - stats.value is based on an older reference price; current price is
+        unverified
+  - id: tang-primer-20k
+    name: Tang Primer 20K Dock
+    maker: Sipeed
+    vendor: Gowin
+    family: GW2A-18
+    type: Gowin · GW2A-18
+    fpga_part: GW2A-LV18PG256C8/I7
+    logic:
+      description: 20,736 LUT4
+      stat_input: 20736
+    memory:
+      description: 828 Kbit block SRAM; 128 Mbit DDR3; 32 Mbit flash
+      stat_input_mb: 16.1
+    io:
+      - "Core board on Dock: 4 Pmod"
+      - HDMI
+      - Ethernet
+      - RGB and camera connectors
+      - audio
+      - 6 LEDs
+      - 5 buttons
+    io_description: "Core board on Dock: 4 Pmod, HDMI, Ethernet, RGB and camera
+      connectors, audio, 6 LEDs, 5 buttons"
+    io_points: 8
+    toolchain:
+      - Gowin EDA
+      - Yosys + nextpnr (Apicula)
+    free_tools: true
+    free_tools_note: Yes, open-source flow supports it
+    open_source_flow: supported (listed by Project Apicula)
+    price:
+      display: check seller
+      status: unverified
+      note: USD unverified
+      reference_price:
+        amount: 9499
+        currency: INR
+        seller: Probots, India
+        date: 2026-12-31
+        note: The research Page does not list a separate URL for this listing
+    status: unverified
+    status_note: Current availability unverified
+    skill_level: Beginner to intermediate
+    stats:
+      logic: 4
+      memory: 6
+      io: 9
+      ease: 6
+      value: null
+    blurb: A core module that plugs into a Dock baseboard with Pmod, HDMI, and
+      Ethernet.
+    official_url: https://wiki.sipeed.com/hardware/en/tang/tang-primer-20k/start.html
+    sources:
+      - https://wiki.sipeed.com/hardware/en/tang/tang-primer-20k/start.html
+      - https://github.com/YosysHQ/apicula
+    stat_notes:
+      - stats.value is null (shown as n/a) because no USD price was available
+  - id: xyloni
+    name: Xyloni
+    maker: Efinix
+    vendor: Efinix
+    family: Trion T8
+    type: Efinix · Trion T8
+    fpga_part: T8F81C2
+    logic:
+      description: 7,384 logic elements
+      stat_input: 7384
+    memory:
+      description: 122.88 Kbits RAM; 128 Mbit flash
+      stat_input_mb: 0.015
+    io:
+      - Pmod-compatible 12-pin connector
+      - 41-pin I/O connector
+      - microSD
+      - 4 LEDs
+      - 2 buttons
+    io_description: Pmod-compatible 12-pin connector, 41-pin I/O connector, microSD,
+      4 LEDs, 2 buttons
+    io_points: 3
+    toolchain:
+      - Efinity
+    free_tools: true
+    free_tools_note: Yes, free Efinity license (registration)
+    open_source_flow: unverified; Efinix boards use Efinity
+    price:
+      display: check seller
+      status: unverified
+    status: Available
+    status_note: Listed by Efinix
+    skill_level: Beginner to intermediate
+    stats:
+      logic: 2
+      memory: 1
+      io: 3
+      ease: 5
+      value: null
+    blurb: Efinix's thumb-sized maker board, with open design files and a RISC-V SoC
+      example.
+    official_url: https://www.efinixinc.com/products-devkits-xyloni.html
+    sources:
+      - https://www.efinixinc.com/products-devkits-xyloni.html
+      - https://www.efinixinc.com/shop/t8.php
+      - https://www.efinixinc.com/products-efinity.html
+    stat_notes:
+      - stats.value is null (shown as n/a) because no USD price was available
+  - id: trion-t20
+    name: Trion T20 BGA256 Dev Kit
+    maker: Efinix
+    vendor: Efinix
+    family: Trion T20
+    type: Efinix · Trion T20
+    fpga_part: T20F256
+    logic:
+      description: 19,728 logic elements
+      stat_input: 19728
+    memory:
+      description: 1,044 Kbits RAM; 256 Mbit SDR SDRAM
+      stat_input_mb: 32.13
+    io:
+      - 3 I/O headers
+      - LVDS headers
+      - SPI and JTAG headers
+      - 8 LEDs
+      - 3 buttons
+      - 3 DIP switches
+    io_description: 3 I/O headers, LVDS headers, SPI and JTAG headers, 8 LEDs, 3
+      buttons, 3 DIP switches
+    io_points: 4
+    toolchain:
+      - Efinity
+    free_tools: true
+    free_tools_note: Yes, free Efinity license (registration)
+    open_source_flow: unverified; Efinix boards use Efinity
+    price:
+      display: $150
+      amount: 150
+      currency: USD
+      source: https://www.electronicsdatasheets.com/manufacturers/efinix-inc-/parts/t20f256c-dk
+      date: 2026-12-31
+      verified: true
+      note: DigiKey listing via electronicsdatasheets.com; the listing itself shows no
+        date. Date recorded is when the research was done.
+    status: Available
+    status_note: Listed by Efinix
+    skill_level: Intermediate
+    stats:
+      logic: 4
+      memory: 7
+      io: 4
+      ease: 5
+      value: 3
+    blurb: An I/O-rich Trion board with SDRAM, aimed at learning the Efinix flow.
+    official_url: https://www.efinixinc.com/products-devkits-triont20.html
+    sources:
+      - https://www.efinixinc.com/products-devkits-triont20.html
+      - https://www.efinixinc.com/shop/t20.php
+      - https://www.electronicsdatasheets.com/manufacturers/efinix-inc-/parts/t20f256c-dk
+      - https://www.efinixinc.com/products-efinity.html
+  - id: ti60-f225
+    name: Titanium Ti60 F225 Dev Kit
+    maker: Efinix
+    vendor: Efinix
+    family: Titanium Ti60
+    type: Efinix · Titanium Ti60
+    fpga_part: Ti60F225
+    logic:
+      description: 62,016 logic elements
+      stat_input: 62016
+    memory:
+      description: 2.60 Mbits RAM; 256 Mbit HyperRAM
+      stat_input_mb: 32.33
+    io:
+      - 3 MIPI/LVDS/GPIO connectors
+      - camera and DSI display cards
+      - USB 3.0
+      - microSD
+      - 2 RGB LEDs
+      - 4 buttons
+    io_description: 3 MIPI/LVDS/GPIO connectors, camera and DSI display cards, USB
+      3.0, microSD, 2 RGB LEDs, 4 buttons
+    io_points: 6
+    toolchain:
+      - Efinity
+    free_tools: true
+    free_tools_note: Yes, free Efinity license (registration)
+    open_source_flow: unverified; Efinix boards use Efinity
+    price:
+      display: check seller
+      status: unverified
+    status: Available
+    status_note: Listed by Efinix
+    skill_level: Intermediate to advanced
+    stats:
+      logic: 7
+      memory: 7
+      io: 7
+      ease: 4
+      value: null
+    blurb: A vision-focused kit that ships with a camera and a small display.
+    official_url: https://www.efinixinc.com/products-devkits-titaniumti60f225.html
+    sources:
+      - https://www.efinixinc.com/products-devkits-titaniumti60f225.html
+      - https://www.efinixinc.com/shop/ti60.php
+      - https://www.efinixinc.com/products-efinity.html
+    stat_notes:
+      - stats.value is null (shown as n/a) because no USD price was available

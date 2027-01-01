@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+const fonts = [
+  ["Press Start 2P", "/licenses/PressStart2P-OFL.txt"],
+  ["Silkscreen", "/licenses/Silkscreen-OFL.txt"],
+  ["Pixelify Sans", "/licenses/PixelifySans-OFL.txt"],
+  ["VT323", "/licenses/VT323-OFL.txt"],
+  ["Geist Mono", "/licenses/GeistMono-OFL.txt"],
+];
+---
+<Base title="Font licenses · Silicon Deck" description="Open Font License texts for the self-hosted fonts.">
+  <section class="hero">
+    <h1>Font licenses</h1>
+    <p>These fonts are self-hosted and used under the SIL Open Font License 1.1.</p>
+    <ul>
+      {fonts.map(([name, href]) => <li><a href={href}>{name} license</a></li>)}
+    </ul>
+  </section>
+</Base>

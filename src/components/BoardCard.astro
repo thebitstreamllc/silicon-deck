@@ -1,0 +1,53 @@
+---
+import StatBars from "./StatBars.astro";
+import { priceBand, skillTags, statusKind, statusLabel, vendors, type Board } from "../lib/catalog";
+
+interface Props { board: Board }
+const { board } = Astro.props;
+const vendor = vendors[board.vendor];
+---
+<article
+  class="card"
+  data-vendor={board.vendor}
+  data-skill={skillTags(board.skill_level).join(" ")}
+  data-price={priceBand(board)}
+  data-status={board.status}
+>
+  <div class="card-front">
+    <div class="namebar" style={`background:${vendor.dark}`}>
+      <h2>{board.name}</h2>
+      <span class="vendor-badge" style={`background:${vendor.main}`}>{vendor.label}</span>
+    </div>
+    <a class="art" href={`/boards/${board.id}`}>
+      <img src={`/art/${board.id}.svg`} width="192" height="128" alt={`Original pixel illustration of the ${board.name} board`} />
+    </a>
+    <p class="part">{board.fpga_part} · {board.family}</p>
+    <span class="type-badge" style={`background:${vendor.main}`}>{board.type}</span>
+    <StatBars stats={board.stats} />
+    <p class="blurb">{board.blurb}</p>
+    <div class="card-foot">
+      <span class="skill-badge">{board.skill_level}</span>
+      <span class={`status-tag ${statusKind(board.status)}`}>{statusLabel(board.status)}</span>
+    </div>
+    <div class="card-foot">
+      <a href={`/boards/${board.id}`}>Board page</a>
+      <a href={board.official_url} rel="noopener noreferrer">Official page</a>
+      <button class="flip" type="button" aria-pressed="false">Flip card</button>
+    </div>
+  </div>
+  <div class="card-back">
+    <div class="namebar" style={`background:${vendor.dark}`}>
+      <h2>{board.name}</h2>
+      <span class="vendor-badge" style={`background:${vendor.main}`}>{vendor.label}</span>
+    </div>
+    <p><strong>Logic.</strong> {board.logic.description}</p>
+    <p><strong>Memory.</strong> {board.memory.description}</p>
+    <p><strong>Tools.</strong> {board.toolchain.join(", ")}</p>
+    <p><strong>Price.</strong> {board.price.display}</p>
+    <div class="card-foot">
+      <a href={`/boards/${board.id}`}>Board page</a>
+      <a href={board.official_url} rel="noopener noreferrer">Official page</a>
+      <button class="flip" type="button" aria-pressed="true">Show front</button>
+    </div>
+  </div>
+</article>

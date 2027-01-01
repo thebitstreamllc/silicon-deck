@@ -1,0 +1,16 @@
+{
+  "name": "silicon-deck",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "art": "python3 scripts/make-art.py"
+  },
+  "dependencies": {
+    "astro": "^7.5.8",
+    "yaml": "^2.8.2"
+  }
+}
