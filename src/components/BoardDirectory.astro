@@ -1,0 +1,188 @@
+---
+import { boards, checkedDate, priceBandLabel, skillTags, vendors } from "../lib/catalog";
+
+const rows = boards.map((board) => ({
+  id: board.id,
+  name: board.name,
+  vendor: vendors[board.vendor].label,
+  vendorId: board.vendor,
+  fpga: board.fpga_part,
+  logic: board.logic.stat_input,
+  logicLabel: board.logic.description,
+  band: priceBandLabel(board),
+  checked: checkedDate(board),
+  skill: board.skill_level,
+  skills: skillTags(board.skill_level).join(" "),
+  free: board.free_tools,
+  search: `${board.name} ${vendors[board.vendor].label} ${board.fpga_part} ${board.family} ${board.skill_level}`.toLowerCase(),
+}));
+---
+<section class="directory">
+  <p class="lede">A hand-checked directory of beginner FPGA boards. Specs stay fixed; price bands show the date they were checked.</p>
+  <label class="search">
+    <span>Search boards</span>
+    <input id="board-search" type="search" placeholder="Board, vendor, or FPGA" autocomplete="off" />
+  </label>
+  <form class="filters" id="filters">
+    <label>Vendor
+      <select name="vendor">
+        <option value="">All vendors</option>
+        <option value="AMD">AMD / Xilinx</option>
+        <option value="Lattice">Lattice</option>
+        <option value="Gowin">Gowin</option>
+        <option value="Efinix">Efinix</option>
+      </select>
+    </label>
+    <label>Skill
+      <select name="skill">
+        <option value="">All levels</option>
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
+    </label>
+    <label class="check">
+      <input type="checkbox" name="free" />
+      Free toolchain
+    </label>
+    <div class="view-toggle" role="group" aria-label="View">
+      <button type="button" class="view-btn" data-view="table" aria-pressed="true">Table</button>
+      <button type="button" class="view-btn" data-view="cards" aria-pressed="false">Cards</button>
+    </div>
+  </form>
+  <p id="board-count" class="note" aria-live="polite">{rows.length} boards</p>
+
+  <div class="table-wrap" id="table-view">
+    <table class="board-table">
+      <thead>
+        <tr>
+          <th><button type="button" data-sort="name">Board</button></th>
+          <th><button type="button" data-sort="vendor">Vendor</button></th>
+          <th><button type="button" data-sort="fpga">FPGA</button></th>
+          <th><button type="button" data-sort="logic">LUTs / logic</button></th>
+          <th><button type="button" data-sort="band">Price band</button></th>
+          <th><button type="button" data-sort="skill">Skill</button></th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr data-id={row.id} data-vendor={row.vendorId} data-skill={row.skills} data-free={row.free ? "yes" : "no"} data-search={row.search} data-name={row.name} data-vendor-label={row.vendor} data-fpga={row.fpga} data-logic={row.logic} data-band={row.band} data-skill-label={row.skill}>
+            <td><a href={`/boards/${row.id}`}>{row.name}</a></td>
+            <td>{row.vendor}</td>
+            <td>{row.fpga}</td>
+            <td>{row.logicLabel}</td>
+            <td>{row.band}<span class="checked">Checked {row.checked}</span></td>
+            <td>{row.skill}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <ul class="board-list" id="list-view">
+    {rows.map((row) => (
+      <li data-id={row.id} data-vendor={row.vendorId} data-skill={row.skills} data-free={row.free ? "yes" : "no"} data-search={row.search}>
+        <a href={`/boards/${row.id}`}>{row.name}</a>
+        <span>{row.vendor}</span>
+        <span>{row.fpga}</span>
+        <span>{row.band}</span>
+        <span>{row.skill}</span>
+      </li>
+    ))}
+  </ul>
+
+  <div class="card-grid" id="card-view" hidden>
+    {rows.map((row) => (
+      <a class="mini-card" href={`/boards/${row.id}`} data-id={row.id} data-vendor={row.vendorId} data-skill={row.skills} data-free={row.free ? "yes" : "no"} data-search={row.search}>
+        <strong>{row.name}</strong>
+        <span>{row.vendor}</span>
+        <span>{row.logicLabel}</span>
+        <span>{row.band}</span>
+        <span>{row.skill}</span>
+      </a>
+    ))}
+  </div>
+</section>
+<script>
+  const search = document.getElementById("board-search");
+  const form = document.getElementById("filters");
+  const count = document.getElementById("board-count");
+  const tableView = document.getElementById("table-view");
+  const listView = document.getElementById("list-view");
+  const cardView = document.getElementById("card-view");
+  const rows = [...document.querySelectorAll(".board-table tbody tr")];
+  let sortKey = "name";
+  let sortDir = 1;
+  let view = "table";
+
+  function matches(el) {
+    const data = new FormData(form);
+    const query = search.value.trim().toLowerCase();
+    const vendor = data.get("vendor");
+    const skill = data.get("skill");
+    const free = data.get("free");
+    const okQuery = !query || el.dataset.search.includes(query);
+    const okVendor = !vendor || el.dataset.vendor === vendor;
+    const okSkill = !skill || el.dataset.skill.split(" ").includes(skill);
+    const okFree = !free || el.dataset.free === "yes";
+    return okQuery && okVendor && okSkill && okFree;
+  }
+
+  function apply() {
+    let shown = 0;
+    const visible = new Set();
+    for (const row of rows) {
+      const ok = matches(row);
+      row.hidden = !ok;
+      if (ok) {
+        shown += 1;
+        visible.add(row.dataset.id);
+      }
+    }
+    for (const item of document.querySelectorAll("#list-view li, #card-view .mini-card")) {
+      item.hidden = !visible.has(item.dataset.id);
+    }
+    count.textContent = `${shown} board${shown === 1 ? "" : "s"}`;
+  }
+
+  function sortRows() {
+    const body = document.querySelector(".board-table tbody");
+    const sorted = [...rows].sort((a, b) => {
+      const left = sortKey === "logic" ? Number(a.dataset.logic) : a.dataset[sortKey === "vendor" ? "vendorLabel" : sortKey === "skill" ? "skillLabel" : sortKey];
+      const right = sortKey === "logic" ? Number(b.dataset.logic) : b.dataset[sortKey === "vendor" ? "vendorLabel" : sortKey === "skill" ? "skillLabel" : sortKey];
+      if (left < right) return -1 * sortDir;
+      if (left > right) return 1 * sortDir;
+      return 0;
+    });
+    sorted.forEach((row) => body.appendChild(row));
+  }
+
+  function setView(next) {
+    view = next;
+    const mobile = window.matchMedia("(max-width: 720px)").matches;
+    tableView.hidden = view !== "table" || mobile;
+    listView.hidden = view !== "table" || !mobile;
+    cardView.hidden = view !== "cards";
+    document.querySelectorAll(".view-btn").forEach((button) => {
+      button.setAttribute("aria-pressed", button.dataset.view === view ? "true" : "false");
+    });
+  }
+
+  search.addEventListener("input", apply);
+  form.addEventListener("change", apply);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  document.querySelectorAll("[data-sort]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const key = button.dataset.sort;
+      sortDir = sortKey === key ? -sortDir : 1;
+      sortKey = key;
+      sortRows();
+    });
+  });
+  document.querySelectorAll(".view-btn").forEach((button) => {
+    button.addEventListener("click", () => setView(button.dataset.view));
+  });
+  window.addEventListener("resize", () => setView(view));
+  setView("table");
+  apply();
+</script>

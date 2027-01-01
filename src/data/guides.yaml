@@ -1,0 +1,91 @@
+guides:
+  pynq-z1:
+    steps:
+      - Download the PYNQ image linked from the Digilent product page and write it to a microSD card.
+      - Boot the board, connect Ethernet or the USB serial port, and open the Jupyter notebook address shown in the PYNQ docs.
+      - Run a notebook that blinks an LED through a hardware overlay, then change the blink rate.
+      - When you want HDL, open Vivado and start from the board files named on the product page.
+  pynq-z2:
+    steps:
+      - Get the PYNQ image for PYNQ-Z2 from the board maker's download page and write it to a microSD card.
+      - Boot the board and open the Jupyter environment described by the PYNQ project.
+      - Blink an LED from a notebook, then try the HDMI output with a sample overlay.
+      - Use the AMD university-program page for board files if you later build a design in Vivado.
+  basys-3:
+    steps:
+      - Install Vivado Standard and the Basys 3 board files from Digilent.
+      - Create a project for the XC7A35T, add a blink module, and import the master constraints file.
+      - Program the board over USB and confirm an LED follows a switch.
+      - Next, drive the 7-segment display or the VGA port with a counter.
+  arty-a7-100t:
+    steps:
+      - Install Vivado and the Arty A7 board files from Digilent.
+      - Start with a blink design so you can confirm the USB programmer and constraints.
+      - Add a UART print so the board can send a message to a serial terminal.
+      - Use a Pmod or the Arduino header once the basic flow works.
+  arty-s7:
+    steps:
+      - Install Vivado and select the Arty S7-25 part, XC7S25.
+      - Build a blink design with the Digilent constraints file.
+      - Confirm switches, buttons, and LEDs, then add a UART echo.
+      - The DDR memory is there when a later project needs a frame buffer or a soft processor.
+  icebreaker:
+    steps:
+      - Install Yosys, nextpnr-ice40, and IceStorm, or use iCEcube2 if you prefer Lattice tools.
+      - Build the blink example from the iCEBreaker documentation and load it with the USB programmer.
+      - Move the design onto the snap-off LEDs and buttons.
+      - Keep the board docs open for the Pmod pinout before you plug in an add-on.
+  upduino:
+    steps:
+      - Install the open iCE40 flow, or iCEcube2, and a programmer tool that talks to the onboard FTDI chip.
+      - Load the blink example from the tinyVision documentation.
+      - Change which header pin drives the LED, using the published pin list.
+      - Solder or fit the headers before you attach a breadboard.
+  ulx3s:
+    steps:
+      - Install Yosys, nextpnr-ecp5, and Project Trellis. Diamond is the vendor alternative.
+      - Load a blink bitstream with the USB cable and confirm the user LEDs.
+      - Try the buttons, then a simple video pattern on the GPDI output.
+      - Check which ECP5 size is fitted before you copy a pin constraint file. This card describes the 85F board.
+  orangecrab:
+    steps:
+      - This board is discontinued. Use the published hardware docs if you already have one.
+      - Install Yosys, nextpnr-ecp5, and Project Trellis.
+      - Load a design through the USB bootloader described in the OrangeCrab docs.
+      - Confirm the RGB LED, then try a design that uses the DDR3 memory.
+  tang-nano-9k:
+    steps:
+      - Install Gowin EDA, or the open Apicula flow if you want Yosys and nextpnr.
+      - Build a blink design for the GW1NR-9 and load it over the onboard USB debugger.
+      - Confirm the LEDs and buttons, then try an HDMI color-bar example from the board wiki.
+      - Check the current seller and price before you buy. Availability is unverified.
+  tang-nano-20k:
+    steps:
+      - Install Gowin EDA or the open Apicula flow.
+      - Load a blink design for the GW2AR-18 and confirm the LEDs.
+      - Try an HDMI example, then a UART print through the onboard USB serial port.
+      - Check the current seller and price before you buy. Availability is unverified.
+  tang-primer-20k:
+    steps:
+      - Seat the core board on the Dock and follow the Dock start notes on the Sipeed wiki, including the DIP or button step for your Dock revision.
+      - Install Gowin EDA or the open Apicula flow and load a blink design.
+      - Confirm the Dock LEDs, then try HDMI or a Pmod.
+      - Check the current seller and price before you buy. Availability is unverified.
+  xyloni:
+    steps:
+      - Register for a free Efinity license and install the tools.
+      - Open the demonstration design that ships on the board, or a blink example from the Xyloni user guide.
+      - Program the board over USB and confirm the user LEDs.
+      - Use the Pmod-compatible connector once the basic flow works.
+  trion-t20:
+    steps:
+      - Install Efinity with a free license and open the T20 BGA256 example project.
+      - Load the demonstration bitstream, then replace it with a blink design.
+      - Confirm the LEDs, buttons, and DIP switches.
+      - Use the I/O headers after the constraints for those pins are in the project.
+  ti60-f225:
+    steps:
+      - Install Efinity and open the Ti60 F225 demonstration design.
+      - Power the kit from the supplied adapter and load the demo over USB.
+      - Confirm the camera and display path in the demo before you change the design.
+      - Treat this kit as a later step if you are still learning blink and UART.

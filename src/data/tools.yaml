@@ -1,0 +1,77 @@
+categories:
+  - id: vendor
+    name: Vendor toolchains
+    blurb: The official programs that turn a hardware design into a bitstream for one FPGA family.
+    tools:
+      - name: Vivado
+        maker: AMD
+        url: https://www.amd.com/en/products/software/adaptive-socs-and-fpgas/vivado.html
+        blurb: AMD's design suite for 7-series and later devices, including the Artix-7, Spartan-7, and Zynq boards in this deck. The free Standard edition covers these parts.
+      - name: Lattice Radiant
+        maker: Lattice
+        url: https://www.latticesemi.com/latticeradiant
+        blurb: Lattice's current design suite for newer Lattice families. A free license is available for supported devices.
+      - name: Lattice Diamond
+        maker: Lattice
+        url: https://www.latticesemi.com/latticediamond
+        blurb: Lattice's earlier design suite. ULX3S documentation still mentions Diamond alongside the open-source ECP5 flow.
+      - name: Gowin EDA
+        maker: Gowin
+        url: https://www.gowinsemi.com/en/support/home/
+        blurb: Gowin's synthesis and place-and-route tools for GW1N and GW2A parts used on the Tang boards.
+      - name: Efinity
+        maker: Efinix
+        url: https://www.efinixinc.com/products-efinity.html
+        blurb: Efinix's RTL-to-bitstream tools for Trion and Titanium devices. A free license is available after registration.
+  - id: open
+    name: Open-source flows
+    blurb: Community toolchains that can replace a vendor suite on boards that those projects support.
+    tools:
+      - name: Yosys
+        maker: YosysHQ
+        url: https://github.com/YosysHQ/yosys
+        blurb: An open-source Verilog synthesis tool. It is the front end of several free FPGA flows.
+      - name: nextpnr
+        maker: YosysHQ
+        url: https://github.com/YosysHQ/nextpnr
+        blurb: An open-source place-and-route tool. Pair it with Yosys and a chip database such as IceStorm, Trellis, or Apicula.
+      - name: Project IceStorm
+        maker: Claire Wolf and contributors
+        url: https://github.com/YosysHQ/icestorm
+        blurb: The open bitstream tools for Lattice iCE40, used with iCEBreaker and UPduino.
+      - name: Project Trellis
+        maker: YosysHQ
+        url: https://github.com/YosysHQ/prjtrellis
+        blurb: The open bitstream database for Lattice ECP5, used with ULX3S and OrangeCrab.
+      - name: Project Apicula
+        maker: YosysHQ
+        url: https://github.com/YosysHQ/apicula
+        blurb: The open bitstream tools for Gowin parts listed by that project, including several Tang boards.
+  - id: sim
+    name: Simulation and test
+    blurb: Run a design on a computer before, or beside, a real board.
+    tools:
+      - name: Verilator
+        maker: Verilator
+        url: https://www.veripool.org/verilator/
+        blurb: Compiles synthesizable Verilog and SystemVerilog into a fast C++ model for simulation.
+      - name: Icarus Verilog
+        maker: Stephen Williams
+        url: https://steveicarus.github.io/iverilog/
+        blurb: A free Verilog simulator that is a common first stop for small testbenches.
+      - name: cocotb
+        maker: cocotb
+        url: https://www.cocotb.org/
+        blurb: A Python library for writing testbenches that drive a simulator such as Icarus or Verilator.
+      - name: GTKWave
+        maker: GTKWave
+        url: https://gtkwave.sourceforge.net/
+        blurb: A waveform viewer for the signal dumps that simulators write.
+  - id: regs
+    name: Registers and docs
+    blurb: Describe control registers once, then generate the hardware and the documentation from that description.
+    tools:
+      - name: PeakRDL
+        maker: SystemRDL
+        url: https://peakrdl.readthedocs.io/
+        blurb: A set of tools that compile SystemRDL register descriptions into RTL, headers, and documentation.

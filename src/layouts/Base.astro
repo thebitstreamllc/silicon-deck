@@ -1,0 +1,69 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+
+const { title, description, current = "" } = Astro.props;
+const links = [
+  ["/", "Boards"],
+  ["/toolbox", "Toolbox"],
+  ["/about", "About"],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/art/mark.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/"><span class="pixel" aria-hidden="true"></span>Silicon Deck</a>
+        <nav class="desktop" aria-label="Primary">
+          {links.map(([href, label]) => (
+            <a href={href} aria-current={current === href ? "page" : undefined}>{label}</a>
+          ))}
+        </nav>
+        <details class="menu">
+          <summary>Menu</summary>
+          <nav aria-label="Primary">
+            {links.map(([href, label]) => (
+              <a href={href} aria-current={current === href ? "page" : undefined}>{label}</a>
+            ))}
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="footer-links">
+          <a href="/toolbox">Toolbox</a>
+          <a href="/glossary">Glossary</a>
+          <a href="/disclosure">Disclosure</a>
+          <a href="/licenses">Font licenses</a>
+        </p>
+        <p>Some links may be affiliate links. We may earn a commission at no extra cost to you.</p>
+        <p>Silicon Deck is a prototype from Joey Reed of The Bitstream LLC. Board names are trademarks of their owners. This site is not affiliated with the board makers named here.</p>
+      </div>
+    </footer>
+    <div id="term-popover" class="popover" hidden role="dialog" aria-modal="false" aria-labelledby="term-title">
+      <h2 id="term-title"></h2>
+      <p id="term-body"></p>
+    </div>
+    <script>
+      import "../scripts/glossary.js";
+    </script>
+  </body>
+</html>

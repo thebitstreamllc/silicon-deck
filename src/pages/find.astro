@@ -1,0 +1,106 @@
+---
+import Base from "../layouts/Base.astro";
+import { boards } from "../lib/catalog";
+import { loadYaml } from "../lib/load";
+
+const quiz = loadYaml<{ questions: Array<{ id: string; prompt: string; help?: string; options: Array<{ id: string; label: string }> }> }>("quiz.yaml");
+const payload = boards.map((board) => ({
+  id: board.id,
+  name: board.name,
+  vendor: board.vendor,
+  skill: board.skill_level,
+  status: board.status,
+  ease: board.stats.ease,
+  logic: board.stats.logic,
+  value: board.stats.value,
+  price: board.price.amount ?? null,
+  currency: board.price.currency ?? null,
+  priceDisplay: board.price.display,
+  priceVerified: board.price.verified === true && board.price.display !== "check seller",
+  open: board.open_source_flow.startsWith("supported"),
+  python: board.toolchain.some((tool) => tool.toLowerCase().includes("pynq")),
+  io: board.io_description.toLowerCase(),
+  blurb: board.blurb,
+}));
+---
+<Base title="Find My Kit · Silicon Deck" description="A short quiz that recommends one to three FPGA boards." current="/find">
+  <section class="hero">
+    <h1>Find My Kit</h1>
+    <p class="lede">Six questions. The answers stay in this page. There is no account and no model behind the recommendation.</p>
+  </section>
+  <form class="quiz" id="quiz">
+    {quiz.questions.map((question) => (
+      <fieldset>
+        <legend>{question.prompt}</legend>
+        {question.help && <p class="note">{question.help}</p>}
+        {question.options.map((option) => (
+          <label>
+            <input type="radio" name={question.id} value={option.id} required />
+            {option.label}
+          </label>
+        ))}
+      </fieldset>
+    ))}
+    <button class="btn" type="submit">Show my boards</button>
+  </form>
+  <section id="quiz-results" class="results" hidden></section>
+  <script define:vars={{ payload }}>
+    const paths = {
+      video: ["vga", "Start with the VGA path: sync, color bars, then a moving block."],
+      audio: ["pwm", "Start with PWM so you can make a tone, then add UART so the board can report what it is doing."],
+      retro: ["vga", "Start with VGA or HDMI color bars, then a small sprite. Retro projects need a steady video clock."],
+      robotics: ["pwm", "Start with blink, then PWM, so you can dim an LED or set a simple motor speed."],
+      cpu: ["uart", "Start with blink and UART. A small CPU is easier to debug when the board can print a message."],
+      dsp: ["pwm", "Start with PWM and a simulator. Signal projects need a clock, a counter, and a way to see the waveform."],
+    };
+
+    function score(board, answers) {
+      let points = board.ease;
+      if (answers.experience === "none") points += board.ease;
+      if (answers.experience === "lots") points += board.logic;
+      if (answers.budget === "tight") {
+        if (board.priceVerified && board.currency === "USD" && board.price < 50) points += 8;
+        else if (board.priceVerified && board.currency === "USD" && board.price < 100) points += 2;
+        else points -= 6;
+      }
+      if (answers.budget === "mid" && board.priceVerified && board.currency === "USD" && board.price <= 150) points += 4;
+      if (answers.tools === "open") points += board.open ? 6 : -4;
+      if (answers.python === "yes") points += board.python ? 8 : -2;
+      if (answers.classroom === "yes" && (board.io.includes("switch") || board.io.includes("led"))) points += 3;
+      const interest = answers.interest;
+      if (interest === "video" && (board.io.includes("hdmi") || board.io.includes("vga") || board.io.includes("video") || board.io.includes("gpdi") || board.io.includes("display"))) points += 6;
+      if (interest === "audio" && board.io.includes("audio")) points += 6;
+      if (interest === "retro" && (board.id.includes("tang") || board.id === "ulx3s")) points += 6;
+      if (interest === "robotics" && (board.io.includes("pmod") || board.io.includes("arduino") || board.io.includes("header"))) points += 4;
+      if (interest === "cpu") points += board.logic;
+      if (interest === "dsp") points += board.logic + (board.memory || 0);
+      if (board.status === "Sold out" || board.status === "Discontinued") points -= 5;
+      return points;
+    }
+
+    document.getElementById("quiz").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      const answers = Object.fromEntries(data.entries());
+      const ranked = payload
+        .map((board) => ({ board, points: score(board, answers) }))
+        .sort((a, b) => b.points - a.points)
+        .slice(0, 3);
+      const path = paths[answers.interest] || ["blink", "Start with the blink path."];
+      const results = document.getElementById("quiz-results");
+      results.hidden = false;
+      results.innerHTML = `
+        <h2>Your kit</h2>
+        <p>${path[1]} <a href="/build#${path[0]}">Open that path</a>.</p>
+        ${ranked.map(({ board }) => `
+          <article class="panel">
+            <h3><a href="/boards/${board.id}">${board.name}</a></h3>
+            <p>${board.blurb}</p>
+            <p class="note">${board.skill}. Status: ${board.status === "unverified" ? "Unverified" : board.status}. Price: ${board.priceDisplay}.</p>
+          </article>
+        `).join("")}
+      `;
+      results.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  </script>
+</Base>

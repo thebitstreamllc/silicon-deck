@@ -1,0 +1,21 @@
+---
+import StatBars from "./StatBars.astro";
+import { skillTags, type Board } from "../lib/catalog";
+
+interface Props { board: Board }
+const { board } = Astro.props;
+---
+<article
+  class="card"
+  data-vendor={board.vendor}
+  data-skill={skillTags(board.skill_level).join(" ")}
+>
+  <a href={`/boards/${board.id}`}>
+    <h2 class="card-name">{board.name}</h2>
+    <span class="art">
+      <img src={`/art/${board.id}.svg`} width="192" height="128" alt={`Original pixel illustration of the ${board.name} board`} />
+    </span>
+    <StatBars stats={board.stats} compact />
+    <span class="skill-badge">{board.skill_level}</span>
+  </a>
+</article>

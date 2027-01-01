@@ -1,0 +1,39 @@
+---
+interface Props {
+  stats: {
+    logic: number;
+    memory: number;
+    io: number;
+    ease: number;
+    value: number | null;
+  };
+  compact?: boolean;
+}
+const { stats, compact = false } = Astro.props;
+const rows = compact
+  ? ([
+      ["Logic", stats.logic],
+      ["Ease", stats.ease],
+      ["Value", stats.value],
+    ] as const)
+  : ([
+      ["Logic", stats.logic],
+      ["Memory", stats.memory],
+      ["I/O", stats.io],
+      ["Ease", stats.ease],
+      ["Value", stats.value],
+    ] as const);
+---
+<div class="stats">
+  {rows.map(([label, value]) => (
+    <div class="stat">
+      <span>{label}</span>
+      <span class="blocks" aria-hidden="true">
+        {Array.from({ length: 10 }, (_, index) => (
+          <i class={value !== null && index < value ? "on" : undefined}></i>
+        ))}
+      </span>
+      <b>{value === null ? "n/a" : `${value}/10`}</b>
+    </div>
+  ))}
+</div>

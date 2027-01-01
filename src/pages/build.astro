@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import { boardById, linkTerms } from "../lib/catalog";
+import { loadYaml } from "../lib/load";
+
+const data = loadYaml<{ paths: Array<{ id: string; step: number; title: string; summary: string; goals: string[]; boards: string[] }> }>("paths.yaml");
+---
+<Base title="Build · Silicon Deck" description="Beginner FPGA learning paths from blink to VGA." current="/build">
+  <section class="hero">
+    <h1>Build</h1>
+    <p class="lede">Four paths, in order. Finish blink before you chase video.</p>
+  </section>
+  <ol class="path-list">
+    {data.paths.map((path) => (
+      <li id={path.id}>
+        <h2>{path.step}. {path.title}</h2>
+        <p set:html={linkTerms(path.summary)} />
+        <ul>
+          {path.goals.map((goal) => <li set:html={linkTerms(goal)} />)}
+        </ul>
+        <p>Boards that fit this step:
+          {path.boards.map((id, index) => {
+            const board = boardById(id);
+            return board ? <span>{index ? ", " : " "}<a href={`/boards/${board.id}`}>{board.name}</a></span> : null;
+          })}
+        </p>
+      </li>
+    ))}
+  </ol>
+</Base>

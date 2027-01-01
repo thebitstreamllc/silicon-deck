@@ -1,0 +1,41 @@
+paths:
+  - id: blink
+    step: 1
+    title: Blink
+    summary: Make an LED turn on and off. This is the "hello world" of FPGA boards.
+    terms: [FPGA, bitstream, constraints, GPIO]
+    goals:
+      - Install the free tools for your board.
+      - Load a ready-made blink design, or write a counter that toggles an LED.
+      - Change the blink speed and rebuild the bitstream.
+    boards: [basys-3, tang-nano-9k, icebreaker, upduino, xyloni]
+  - id: pwm
+    step: 2
+    title: PWM
+    summary: Fade an LED, or drive a small load, by changing the duty cycle of a fast pulse.
+    terms: [PWM, PLL, flip-flop]
+    goals:
+      - Count clock ticks and compare the count with a brightness value.
+      - Add a button that steps the brightness up.
+      - Watch the waveform in a simulator before you load the board.
+    boards: [basys-3, arty-s7, tang-nano-9k, icebreaker]
+  - id: uart
+    step: 3
+    title: UART
+    summary: Send text from the board to a terminal on your computer.
+    terms: [UART, constraints, CSR]
+    goals:
+      - Find the USB serial port that the board exposes.
+      - Transmit a short message when a button is pressed.
+      - Echo characters back so you can see the round trip.
+    boards: [basys-3, arty-a7-100t, tang-nano-20k, ulx3s, trion-t20]
+  - id: vga
+    step: 4
+    title: VGA
+    summary: Draw color bars or a moving block on a monitor.
+    terms: [VGA, PLL, block RAM, constraints]
+    goals:
+      - Generate horizontal and vertical sync at a standard resolution.
+      - Paint a test pattern from counters.
+      - Store a small sprite in block RAM and move it with buttons.
+    boards: [basys-3, tang-nano-9k, tang-nano-20k, pynq-z2]

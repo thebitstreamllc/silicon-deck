@@ -1,0 +1,79 @@
+---
+import Base from "../../layouts/Base.astro";
+import { boards, linkTerms, resolveBuyLink, statusLabel, vendors } from "../../lib/catalog";
+import { loadYaml } from "../../lib/load";
+
+export function getStaticPaths() {
+  return boards.map((board) => ({ params: { id: board.id }, props: { board } }));
+}
+
+const { board } = Astro.props;
+const vendor = vendors[board.vendor];
+const guides = loadYaml<{ guides: Record<string, { steps: string[] }> }>("guides.yaml");
+const steps = guides.guides[board.id]?.steps ?? [];
+---
+<Base title={`${board.name} · Silicon Deck`} description={board.blurb} current="/">
+  <article class="board-page">
+    <p><a href="/">Back to boards</a></p>
+    <header class="spec-head">
+      <h1>{board.name}</h1>
+      <p class="board-meta">
+        <span>{vendor.label}</span>
+        <span>{statusLabel(board.status)}</span>
+      </p>
+      <p set:html={linkTerms(board.blurb)} />
+    </header>
+
+    <section class="buy-box">
+      <h2>Where to buy</h2>
+      <p class="disclosure">Some links may be affiliate links. We may earn a commission at no extra cost to you.</p>
+      <div class="buy-list">
+        {board.buy_links.map((link) => {
+          const resolved = resolveBuyLink(link);
+          return (
+            <a
+              class="btn"
+              href={resolved.href}
+              rel={resolved.affiliate ? "sponsored nofollow noopener" : "noopener noreferrer"}
+            >
+              {link.seller}
+              <span>{link.price_note}</span>
+              <span class="checked">Checked {link.checked}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <h2>Specs</h2>
+    <table class="spec-table">
+      <tbody>
+        <tr><th>Maker</th><td>{board.maker}</td></tr>
+        <tr><th>FPGA part</th><td>{board.fpga_part}</td></tr>
+        <tr><th>Family</th><td>{board.family}</td></tr>
+        <tr><th>Logic</th><td set:html={linkTerms(board.logic.description)} /></tr>
+        <tr><th>Memory</th><td set:html={linkTerms(board.memory.description)} /></tr>
+        <tr><th>I/O</th><td set:html={linkTerms(board.io_description)} /></tr>
+        <tr><th>Skill</th><td>{board.skill_level}</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Toolchain</h2>
+    <ul>
+      {board.toolchain.map((tool) => <li set:html={linkTerms(tool)} />)}
+    </ul>
+    <p class="note">{board.free_tools_note}</p>
+
+    <h2>Getting started</h2>
+    <ol>
+      {steps.map((step) => <li set:html={linkTerms(step)} />)}
+    </ol>
+
+    <h2>Sources</h2>
+    <ul>
+      {board.sources.map((source) => (
+        <li><a href={source} rel="noopener noreferrer">{source}</a></li>
+      ))}
+    </ul>
+  </article>
+</Base>
